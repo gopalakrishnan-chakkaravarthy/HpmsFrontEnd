@@ -47,6 +47,7 @@ th.price {
 .thermal-print {
   width: 155px;
   max-width: 155px;
+  overflow-wrap: anywhere;
 }
 
 img {
@@ -64,7 +65,7 @@ img {
  </style>
  `;
   const printContents = document.getElementById(divId).innerHTML;
-  const pageContent = `<!DOCTYPE html><html><head>${css}</head><body onload="window.print()">${printContents}</html>`;
+  const pageContent = `<!DOCTYPE html><html><head>${css}</head><body class="thermal-print" onload="window.print()">${printContents}</body></html>`;
   let popupWindow: Window;
   if (navigator.userAgent.toLowerCase().indexOf('chrome') > -1) {
     popupWindow = window.open('', '_blank', 'width=600,height=600,scrollbars=no,menubar=no,toolbar=no,location=no,status=no,titlebar=no');
