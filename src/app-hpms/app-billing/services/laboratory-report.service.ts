@@ -42,7 +42,7 @@ export class LaboratoryReportService {
       })
     );
   }
-  getExcelConfig(columns: GridColumns[], data: PeriodicReport[]): ExcelConfig {
+  getExcelConfig(columns: GridColumns[], data: PeriodicReport[], title = ''): ExcelConfig {
     const excelConfig: ExcelConfig = <ExcelConfig>{};
     const displayHeaders = columns.map(a => a.displayName);
     const headerKeys = columns.map(a => a.name);
@@ -56,7 +56,7 @@ export class LaboratoryReportService {
     });
     excelConfig.header = displayHeaders;
     excelConfig.data = excelRows;
-    excelConfig.title = ['View List of Medical Tests'];
+    excelConfig.title = [title || 'View List of Medical Tests'];
     excelConfig.fileNameWithoutExtension = 'Medical Tests';
     excelConfig.sheetName = 'Sheet Medical Report';
     return excelConfig;
